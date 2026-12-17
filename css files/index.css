@@ -1,0 +1,220 @@
+:root {
+  --bg: #24070f;
+  --surface: #360d18;
+  --input-bg: #1b050b;
+  --border: #5e1d2d;
+  --gold: #e5b842;
+  --gold-hover: #f3ca5e;
+  --ivory: #faf3e6;
+  --ivory-hover: #fffaf0;
+  --muted: #d2bfc3;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background-color: var(--ivory);
+  color: var(--bg);
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 50% 18%, #471220 0%, var(--bg) 62%);
+  color: var(--ivory);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-image {
+  height: 48px;
+  width: auto;
+  display: block;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.85rem 2rem;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+nav a {
+  background-color: var(--ivory);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 var(--gold);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background-color: var(--ivory-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--gold);
+  outline: none;
+}
+
+nav a:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--gold);
+}
+
+.headers {
+  text-align: center;
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  text-transform: uppercase;
+  font-size: 2.2rem;
+  margin: 2.25rem 1rem 1.5rem;
+  letter-spacing: 0.12em;
+}
+
+.headers::after {
+  content: "◆";
+  display: block;
+  color: var(--ivory);
+  font-size: 0.85rem;
+  margin-top: 0.45rem;
+  letter-spacing: 0;
+}
+
+.welcome-section {
+  position: relative;
+  width: min(92%, 760px);
+  margin: 0 auto 2.25rem;
+  padding: 2.25rem 2rem;
+  background-color: var(--surface);
+  border: 3px double var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+  text-align: center;
+}
+
+.welcome-section::before,
+.welcome-section::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--ivory);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.welcome-section::before {
+  top: 10px;
+  left: 10px;
+  border-width: 2px 0 0 2px;
+}
+
+.welcome-section::after {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 2px 2px 0;
+}
+
+.welcome-section img {
+  max-width: 100%;
+  height: auto;
+  padding: 6px;
+  background-color: var(--input-bg);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.container {
+  position: relative;
+  width: min(92%, 760px);
+  margin: 0 auto 3.25rem;
+  padding: 2rem 2.25rem;
+  background-color: var(--surface);
+  border: 1px solid var(--gold);
+  border-left: 4px double var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+.header2 {
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.para {
+  color: var(--ivory);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.container .para::first-letter {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: var(--gold);
+  float: left;
+  line-height: 0.9;
+  padding-right: 0.45rem;
+  padding-top: 0.1rem;
+}
+
+.footer {
+  margin-top: auto;
+  padding: 1.75rem 2rem;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.header3 {
+  color: var(--gold);
+  text-transform: capitalize;
+  margin-bottom: 0.75rem;
+}
+
+.card {
+  list-style-position: inside;
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.footer p {
+  font-size: 0.9rem;
+  color: var(--gold);
+}

@@ -1,0 +1,221 @@
+:root {
+  --bg: #24070f;
+  --surface: #360d18;
+  --input-bg: #1b050b;
+  --border: #5e1d2d;
+  --gold: #e5b842;
+  --gold-hover: #f3ca5e;
+  --ivory: #faf3e6;
+  --ivory-hover: #fffaf0;
+  --muted: #d2bfc3;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background-color: var(--ivory);
+  color: var(--bg);
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 50% 18%, #471220 0%, var(--bg) 62%);
+  color: var(--ivory);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  background-color: var(--surface);
+}
+
+.navbar a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar a:hover,
+.navbar a:focus-visible {
+  color: var(--gold-hover);
+  border-bottom-color: var(--ivory);
+  outline: none;
+}
+
+.navbar a[aria-current="page"] {
+  border-bottom-color: var(--ivory);
+}
+
+.headers {
+  text-align: center;
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  text-transform: uppercase;
+  font-size: 2.1rem;
+  margin: 2.25rem 1rem 1.5rem;
+  letter-spacing: 0.14em;
+}
+
+.headers::after {
+  content: "◆";
+  display: block;
+  color: var(--ivory);
+  font-size: 0.85rem;
+  margin-top: 0.45rem;
+  letter-spacing: 0;
+}
+
+.form-container {
+  position: relative;
+  width: min(92%, 480px);
+  margin: 0 auto 3.25rem;
+  padding: 2.25rem 2rem;
+  background-color: var(--surface);
+  border: 3px double var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.form-container::before,
+.form-container::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--ivory);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.form-container::before {
+  top: 10px;
+  left: 10px;
+  border-width: 2px 0 0 2px;
+}
+
+.form-container::after {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 2px 2px 0;
+}
+
+.form-container label {
+  display: block;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+}
+
+.form-container input[type="text"],
+.form-container input[type="tel"],
+.form-container input[type="email"],
+.form-container select,
+.form-container textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  margin-bottom: 0.45rem;
+  background-color: var(--input-bg);
+  color: var(--ivory);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--gold);
+  border-radius: 6px;
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-container textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form-container input:focus-visible,
+.form-container select:focus-visible,
+.form-container textarea:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 2px;
+  border-color: var(--ivory);
+}
+
+.form-container ::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.form-container input[type="submit"] {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.8rem 1.25rem;
+  background-color: var(--ivory);
+  color: var(--bg);
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--gold);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.form-container input[type="submit"]:hover,
+.form-container input[type="submit"]:focus-visible {
+  background-color: var(--ivory-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--gold);
+  outline: none;
+}
+
+.form-container input[type="submit"]:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--gold);
+}
+
+.footer {
+  margin-top: auto;
+  padding: 1.75rem 2rem;
+  background-color: var(--surface);
+  color: var(--muted);
+}
+
+.footer h3 {
+  color: var(--gold);
+  text-transform: capitalize;
+  margin-bottom: 0.75rem;
+}
+
+.footer ul {
+  list-style-position: inside;
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.footer p {
+  font-size: 0.9rem;
+  color: var(--gold);
+}
